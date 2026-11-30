@@ -22,7 +22,7 @@
     <DisableImplicitLibraryPacksFolder>true</DisableImplicitLibraryPacksFolder>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="FSharp.Core" Version="10.1.404" />
+    <PackageReference Include="FSharp.Core" Version="11.0.101" />
   </ItemGroup>
   <!--
     F#アナライザー(リンター)を全F#プロジェクトへ一括導入する。
