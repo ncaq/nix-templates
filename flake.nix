@@ -29,6 +29,10 @@
             path = ./templates/basic;
             description = "Basic Nix flake template with treefmt, CI, and dev tools";
           };
+          fsharp = {
+            path = ./templates/fsharp;
+            description = "F# project template using .NET SDK";
+          };
           github-action = {
             path = ./templates/github-action;
             description = "GitHub Action template with composite action";
@@ -56,6 +60,7 @@
         let
           templateDirs = [
             "basic"
+            "fsharp"
             "github-action"
             "haskell-himari"
             "haskell-nix-himari"
