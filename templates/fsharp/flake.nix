@@ -137,9 +137,11 @@
             ];
             text = ''
               cd "$(git rev-parse --show-toplevel)"
-              "$(nix build --no-link --print-out-paths .#default.fetch-deps)" deps.json
               # CLIツールのパッケージはfetch-depsの対象にならないため、
               # dotnet-tools.jsonの版のhashを別に取得してflake.nixが読むファイルへ書き出します。
+              # fetch-depsの評価はCLIの版とhashの一致をassertで確かめるため、
+              # 版だけが上がった状態から復旧できるようにfetch-depsより先に書き出します。
+              # flakeは作業ツリーを読むので、後のfetch-depsは書き出したhashで評価されます。
               version=$(jq --raw-output '.tools."fsharp-analyzers".version' .config/dotnet-tools.json)
               hash=$(
                 nix store prefetch-file --json --hash-type sha256 \
@@ -148,6 +150,7 @@
               )
               jq --null-input --arg version "$version" --arg hash "$hash" \
                 '{ version: $version, hash: $hash }' >fsharp-analyzers.json
+              "$(nix build --no-link --print-out-paths .#default.fetch-deps)" deps.json
               # 生成されたJSONをリポジトリのフォーマット規約(prettier)に揃えます。
               nix fmt deps.json fsharp-analyzers.json
             '';
