@@ -34,6 +34,7 @@ jobs:
       matrix:
         template:
           - basic
+          - fsharp
           - github-action
           - haskell-himari
           - haskell-nix-himari
@@ -60,6 +61,7 @@ jobs:
       matrix:
         template:
           - basic
+          - fsharp
           - github-action
           - haskell-himari
           - haskell-nix-himari

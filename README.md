@@ -19,6 +19,20 @@ treefmt, CI, devShellなどを含む基本的なNix flakeテンプレート。
 nix flake init -t 'github:ncaq/nix-templates#basic'
 ```
 
+### fsharp
+
+F#プロジェクト向けテンプレート。
+
+.NET SDKによるビルドとxUnitによるテスト、
+fantomasによるフォーマット、
+F#アナライザーによるリントを含みます。
+
+Nixのビルドは`deps.json`にロックしたNuGet依存を使います。
+
+```zsh
+nix flake init -t 'github:ncaq/nix-templates#fsharp'
+```
+
 ### github-action
 
 GitHub Actionプロジェクト向けのテンプレート。
