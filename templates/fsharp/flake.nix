@@ -45,9 +45,7 @@
 
           # F#アナライザーのCLIツール。
           # nixpkgsに存在しないためNuGetから直接パッケージ化します。
-          # MSBuildのAnalyzeFSharpProjectターゲットは`dotnet fsharp-analyzers`を起動し、
-          # それはdotnet CLIのツール解決でPATH上の`dotnet-fsharp-analyzers`に解決されるため、
-          # そのコマンド名の別名も一緒に置きます。
+          # MSBuildからの起動方法は後のfsharpAnalyzersEnvで指定します。
           #
           # 版はRenovateが追従できる`.config/dotnet-tools.json`で管理します。
           # Nixを使わない環境でも`dotnet tool restore`で同じ版を導入できます。
@@ -125,7 +123,7 @@
 
           # NuGet依存のロックファイルの再生成と整形を一回の実行で済ませます。
           # F#アナライザーのCLIのhashのように、
-          # SDKの版から決まるのにRenovateが追従しないものもここで揃えます。
+          # `.config/dotnet-tools.json`の版から決まるのにRenovateが追従しないものもここで揃えます。
           # fetch-depsはネットワークを使うためNixサンドボックス外で実行する必要があり、
           # nix runで起動するスクリプトとして提供します。
           update-deps = pkgs.writeShellApplication {
