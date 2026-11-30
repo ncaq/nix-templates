@@ -196,6 +196,12 @@
               let
                 failed = pkgs.testers.testBuildFailure (
                   fsharpProject.overrideAttrs (old: {
+                    # 要るのはpostCheckのリントだけなので、
+                    # テストの実行は飛ばしてフックだけを走らせます。
+                    checkPhase = ''
+                      runHook preCheck
+                      runHook postCheck
+                    '';
                     postPatch = (old.postPatch or "") + ''
                       printf '\nlet violation (s: string) = s.EndsWith "x"\n' >>src/FSharpProject/Lib.fs
                     '';
