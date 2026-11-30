@@ -185,6 +185,27 @@
 
           checks = {
             fsharp-project = fsharpProject;
+
+            # F#アナライザーが違反を実際に失敗にできることを確かめます。
+            # パッケージの更新でアナライザーの読み込み先が変わって1件も読み込まれなくなっても、
+            # 違反の無いソースのリントは成功し続けるため、それだけでは無効になったことに気付けません。
+            # G-Research.FSharp.Analyzersが指摘する、
+            # 単一の引数の`String.EndsWith`を追記したソースのビルドが、
+            # その診断で失敗することを確かめます。
+            lint-detects-violation =
+              let
+                failed = pkgs.testers.testBuildFailure (
+                  fsharpProject.overrideAttrs (old: {
+                    postPatch = (old.postPatch or "") + ''
+                      printf '\nlet violation (s: string) = s.EndsWith "x"\n' >>src/FSharpProject/Lib.fs
+                    '';
+                  })
+                );
+              in
+              pkgs.runCommand "lint-detects-violation" { } ''
+                grep --quiet GRA-STRING-001 ${failed}/testBuildFailure.log
+                touch $out
+              '';
           };
 
           packages = {
