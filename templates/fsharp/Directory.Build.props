@@ -26,7 +26,7 @@
   </ItemGroup>
   <!--
     F#アナライザー(リンター)を全F#プロジェクトへ一括導入する。
-    実行方法はREADMEの「リント」の節を参照。
+    実行方法はREADMEのLintの節を参照。
   -->
   <ItemGroup>
     <!-- AnalyzeFSharpProjectターゲットを提供するMSBuildアダプタ。 -->

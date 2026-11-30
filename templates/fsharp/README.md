@@ -23,6 +23,7 @@ dotnet test
 ### Lint
 
 ```console
+dotnet build
 dotnet msbuild FSharpProject.slnx /t:AnalyzeFSharpProject
 ```
 
