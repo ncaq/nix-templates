@@ -61,7 +61,7 @@ Haskellプロジェクト向けテンプレート。
 
 [himari](https://hackage.haskell.org/package/himari)プレリュードを使用します。
 
-環境構築に[haskell.nix](https://github.com/input-output-hk/haskell.nix)を使用します。
+環境構築に[haskell.nix](https://github.com/ican-group/haskell.nix)を使用します。
 
 haskell-himariはnixpkgsのHaskellパッケージセットを使うのに対し、
 こちらはhaskell.nixを使うため重量級ですが、

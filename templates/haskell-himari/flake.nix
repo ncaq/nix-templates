@@ -7,7 +7,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     himari-src = {
-      url = "github:ncaq/himari/v1.1.3.0";
+      url = "github:ncaq/himari/v1.1.6.4";
       flake = false;
     };
   };
