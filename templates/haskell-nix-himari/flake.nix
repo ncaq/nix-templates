@@ -6,7 +6,7 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    haskellNix.url = "github:input-output-hk/haskell.nix";
+    haskellNix.url = "github:ican-group/haskell.nix";
   };
 
   outputs =
@@ -161,7 +161,18 @@
         let
           pkgs = import nixpkgs {
             inherit system overlays;
-            inherit (haskellNix) config;
+            config = haskellNix.config // {
+              # nixpkgsのcheck-metaは`free`の設定されていないライセンスをunfreeとして扱い評価を拒否します。
+              # cabalファイルで`license: NONE`を指定したパッケージはhaskell.nixで`NONE`のライセンスになるため、
+              # このプロジェクト自身のパッケージが評価できなくなります。
+              # そのためこのプロジェクト自身のパッケージに限って許可します。
+              # 依存関係のunfreeなパッケージは引き続き拒否されます。
+              # テンプレートを展開した後にcabalファイルの`license`をfreeなライセンスに変更した場合は、
+              # この設定は不要なので削除してください。
+              # cabalファイルのパッケージ名を変更した場合は、
+              # 下の`"haskell-project"`も合わせて変更してください。
+              allowUnfreePredicate = pkg: (pkg.passthru.identifier.name or null) == "haskell-project";
+            };
           };
           flake = pkgs.project.flake { };
         in
