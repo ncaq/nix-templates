@@ -102,4 +102,4 @@ test-suite haskell-project-test
     base,
     haskell-project,
     himari,
-    sandwich >=0.3.0.5 && <0.5,
+    sandwich,
