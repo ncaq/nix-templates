@@ -6,6 +6,8 @@ name: update-deps
 # テンプレートから作ったリポジトリで動くもので、
 # このリポジトリのルートでは動かないため、
 # ルートにも同じ仕組みを用意しています。
+# パスの違いを除いてテンプレート側と同じ内容なので、
+# 片方を直す時はもう片方も同じように直してください。
 #
 # RenovateはfsprojとDirectory.Build.propsのPackageReferenceだけを書き換えるため、
 # Nixのビルドが読むdeps.jsonが古いまま残り必須チェックのnix-fast-build-templateが落ちます。
