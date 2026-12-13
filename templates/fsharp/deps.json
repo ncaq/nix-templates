@@ -56,47 +56,47 @@
   },
   {
     "pname": "xunit.analyzers",
-    "version": "2.3.0",
-    "hash": "sha256-mmHvwQ5LLpkwbKNLYXM699sNXq91DrbXkCBkU5p7+fc="
+    "version": "2.4.0",
+    "hash": "sha256-1bpCA/KcA5qPCwzWSZ7f8JgXdwgn1M1IjD7AOoW7Juc="
   },
   {
     "pname": "xunit.runner.visualstudio",
-    "version": "4.0.1",
-    "hash": "sha256-c9jZppuLQF9rD6JGr+38OvuHBhWJ+XKyUPpDQP9Gn/U="
+    "version": "4.0.2",
+    "hash": "sha256-/ip5F2+K6n8Jjav3Xvr2nZ/xns8XNnP+iJCN5yn3hGs="
   },
   {
     "pname": "xunit.v3.assert",
-    "version": "4.0.3",
-    "hash": "sha256-Rsv+3W+JcMzNSeEXMPBFuPIBeHL883DEYyJOQfO6uqk="
+    "version": "4.0.4",
+    "hash": "sha256-8Ypqhj5sTAOQYnzbu69WC0I/Y4CoSxq3iOrF/m22xu8="
   },
   {
     "pname": "xunit.v3.common",
-    "version": "4.0.3",
-    "hash": "sha256-IfCYIarT9Q6fmSMfYbZ6W1aJvESKmqvgah3Nbp1Z6R0="
+    "version": "4.0.4",
+    "hash": "sha256-lYkH+TyeUwzh4+JJ6z+qN2OB6z0Xyh5tiiIwSao8UP0="
   },
   {
     "pname": "xunit.v3.core.mtp-off",
-    "version": "4.0.3",
-    "hash": "sha256-ECdmWcce3QYbuoWuoEl2JJvrFoAThKl6/rfERTbFWtE="
+    "version": "4.0.4",
+    "hash": "sha256-TDpZo5Msyny6tKYJ/LPVDtiqgj8Gls3U4WQ9scd14+E="
   },
   {
     "pname": "xunit.v3.extensibility.core",
-    "version": "4.0.3",
-    "hash": "sha256-MzsjsKLq1TFLoD6I4H/XNl90WucvryL+yy0v1XScR6o="
+    "version": "4.0.4",
+    "hash": "sha256-UlPPE8HmCdQNWaKWZL0/0OP4ceWlyvIPVLJLeYuaDkc="
   },
   {
     "pname": "xunit.v3.mtp-off",
-    "version": "4.0.3",
-    "hash": "sha256-mNDuI8vaVGmkAGM5zlirzx4Kd2tnl9n9q4FTC6e2Jpw="
+    "version": "4.0.4",
+    "hash": "sha256-6UeDrngpwmlu0NuA3bCm8FqJ3Wp0QNZFJ+rlQ8ERMaE="
   },
   {
     "pname": "xunit.v3.runner.common",
-    "version": "4.0.3",
-    "hash": "sha256-4Z8vhLOiLZFdIM8p9ps+K5HTkMDcgukHHT8nihYKYVo="
+    "version": "4.0.4",
+    "hash": "sha256-Y9wSboI3+g/AJ8+ADEiQX/7LFcIiTKDMMj3z5M/gYKo="
   },
   {
     "pname": "xunit.v3.runner.inproc.console",
-    "version": "4.0.3",
-    "hash": "sha256-f+RXe5TFoESquTxhuERByzB2kGpwdpCW8ph8n/6Ul5k="
+    "version": "4.0.4",
+    "hash": "sha256-os6+NLO1IWjzV4uZnN8MdBlmi1BRFzq0vONIcKuemdc="
   }
 ]
