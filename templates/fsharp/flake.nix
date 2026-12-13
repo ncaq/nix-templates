@@ -129,12 +129,20 @@
           update-deps = pkgs.writeShellApplication {
             name = "update-deps";
             runtimeInputs = with pkgs; [
-              git
               jq
               nix
             ];
             text = ''
-              cd "$(git rev-parse --show-toplevel)"
+              # flake.nixのあるディレクトリへ移動します。
+              # Gitのトップレベルを使わないのは、
+              # テンプレートのようにflakeがリポジトリのサブディレクトリにある場合もあるためです。
+              while [ ! -f flake.nix ]; do
+                if [ "$PWD" = / ]; then
+                  echo 'flake.nixが見つかりません。' >&2
+                  exit 1
+                fi
+                cd ..
+              done
               # CLIツールのパッケージはfetch-depsの対象にならないため、
               # dotnet-tools.jsonの版のhashを別に取得してflake.nixが読むファイルへ書き出します。
               # fetch-depsの評価はCLIの版とhashの一致をassertで確かめるため、
