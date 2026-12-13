@@ -6,8 +6,8 @@
   },
   {
     "pname": "FSharp.Core",
-    "version": "10.1.404",
-    "hash": "sha256-xBSpqWuNRDX1GGhAC9g590q4XN5Bzw7LraGcNiWhUjY="
+    "version": "10.1.405",
+    "hash": "sha256-7IHGcjOMgzAcPUyUzVfCLX4RuyVzpGtOLPB5IuAMafI="
   },
   {
     "pname": "G-Research.FSharp.Analyzers",
