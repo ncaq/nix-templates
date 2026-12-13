@@ -102,10 +102,26 @@ jobs:
         run: |
           set -euo pipefail
           jq --exit-status \
-            'type == "array" and length > 0 and all(.[]; (.path | IN("templates/fsharp/deps.json", "templates/fsharp/fsharp-analyzers.json")) and (.contents | type == "string"))' \
+            'type == "array" and length > 0 and all(.[]; (.path | type == "string") and (.contents | type == "string"))' \
             <<<"$ADDITIONS" >/dev/null
-          jq --raw-output '.[].contents' <<<"$ADDITIONS" | while read -r contents; do
-            base64 --decode <<<"$contents" | jq --exit-status 'type == "array" or type == "object"' >/dev/null
+          # 中身もファイルごとに決まった形であることを確かめ、
+          # `url`のようなキーを足して取得元を差し替える書き換えを通さないようにします。
+          hash='(type == "string" and startswith("sha256-"))'
+          jq --compact-output '.[]' <<<"$ADDITIONS" | while read -r entry; do
+            path=$(jq --raw-output .path <<<"$entry")
+            case "$path" in
+              templates/fsharp/deps.json)
+                schema="type == \"array\" and all(.[]; type == \"object\" and keys == [\"hash\", \"pname\", \"version\"] and (.pname | type == \"string\") and (.version | type == \"string\") and (.hash | $hash))"
+                ;;
+              templates/fsharp/fsharp-analyzers.json)
+                schema="type == \"object\" and keys == [\"hash\", \"version\"] and (.version | type == \"string\") and (.hash | $hash)"
+                ;;
+              *)
+                echo "想定していないファイルです: $path" >&2
+                exit 1
+                ;;
+            esac
+            jq --raw-output .contents <<<"$entry" | base64 --decode | jq --exit-status "$schema" >/dev/null
           done
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
