@@ -16,8 +16,8 @@
       Microsoft.Testing.Platformを使わない`xunit.v3.mtp-off`を使い、
       xunit.runner.visualstudioを通すVSTestの経路に揃えます。
     -->
-    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/FSharpProject/FSharpProject.fsproj" />
