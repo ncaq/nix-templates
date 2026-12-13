@@ -1,5 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "commit@konoka": true,
+    "kyosei@konoka": true,
+    "nix-tasuke@konoka": true,
+    "programming-tasuke@konoka": true,
+    "research@konoka": true
+  },
   "extraKnownMarketplaces": {
     "konoka": {
       "source": {
@@ -7,10 +14,5 @@
         "repo": "ncaq/konoka"
       }
     }
-  },
-  "enabledPlugins": {
-    "kyosei@konoka": true,
-    "nix-tasuke@konoka": true,
-    "programming-tasuke@konoka": true
   }
 }
