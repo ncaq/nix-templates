@@ -124,7 +124,12 @@
             lint-eslint = mkNpmCheck "lint-eslint" "lint:eslint";
             lint-prettier = mkNpmCheck "lint-prettier" "lint:prettier";
             lint-tsc = mkNpmCheck "lint-tsc" "lint:tsc";
-            test = mkNpmCheck "test" "test";
+            # vitestは環境変数CIが無いと足りないスナップショットを書き込んで成功してしまう。
+            # Nixのサンドボックスには`CI`が無く、書き込んだ結果も捨てられるので、
+            # `--update=none`で書き込みを禁止してスナップショットを必ず照合させる。
+            # スナップショットはtsFilesetに含まれる`test/`以下に置くこと。
+            # 別のディレクトリに置く場合はそのディレクトリをtsFilesetに追加しないと常に失敗する。
+            test = mkNpmCheck "test" "test -- --update=none";
           };
 
           packages = {
