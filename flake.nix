@@ -75,13 +75,36 @@
             ".envrc"
             ".github/git-commit-instructions.md"
             ".github/release.yml"
-            ".github/workflows/kyosei.yml"
             ".github/zizmor.yml"
             ".marksman.toml"
             "_typos.toml"
             "renovate.json"
             "statix.toml"
           ];
+
+          # update-depsワークフローを持つテンプレート
+          updateDepsTemplateDirs = [ "fsharp" ];
+
+          # kyosei.ymlはupdate-depsワークフローを呼び出すかどうかで内容が2種類に分かれる。
+          # 呼び出すものはルートを、呼び出さないものはbasicテンプレートを同期元にする。
+          kyoseiFile = ".github/workflows/kyosei.yml";
+          kyoseiSourceFor =
+            dir:
+            if builtins.elem dir updateDepsTemplateDirs then kyoseiFile else "templates/basic/${kyoseiFile}";
+
+          # テンプレートに同期するファイルの、ルートからの相対パスでの同期元と同期先の組
+          syncPairsFor =
+            dir:
+            let
+              pairFrom = source: f: {
+                inherit source;
+                target = "templates/${dir}/${f}";
+              };
+            in
+            # 同期元のテンプレート自身を同期先にすると、cpが同じファイルだとして失敗するので除く。
+            builtins.filter ({ source, target }: source != target) (
+              map (f: pairFrom f f) syncFiles ++ [ (pairFrom (kyoseiSourceFor dir) kyoseiFile) ]
+            );
 
           # 各テンプレートに作成するシンボリックリンク(target -> linkName)
           syncSymlink = [
@@ -104,10 +127,13 @@
               root="''${1:-.}"
               ${pkgs.lib.concatMapStringsSep "\n" (
                 dir:
-                pkgs.lib.concatMapStringsSep "\n" (f: ''
-                  mkdir -p "$root/templates/${dir}/$(dirname "${f}")"
-                  cp "$root/${f}" "$root/templates/${dir}/${f}"
-                '') syncFiles
+                pkgs.lib.concatMapStringsSep "\n" (
+                  { source, target }:
+                  ''
+                    mkdir -p "$root/$(dirname "${target}")"
+                    cp "$root/${source}" "$root/${target}"
+                  ''
+                ) (syncPairsFor dir)
               ) templateDirs}
               # シンボリックリンクの確認・作成
               ${pkgs.lib.concatMapStringsSep "\n" (
@@ -179,13 +205,16 @@
             template-sync = pkgs.runCommand "template-sync-check" { } ''
               ${pkgs.lib.concatMapStringsSep "\n" (
                 dir:
-                pkgs.lib.concatMapStringsSep "\n" (f: ''
-                  diff "${./.}/${f}" "${./templates}/${dir}/${f}" || {
-                    echo "File out of sync: templates/${dir}/${f}"
-                    echo "Run: nix run .#sync-template-files"
-                    exit 1
-                  }
-                '') syncFiles
+                pkgs.lib.concatMapStringsSep "\n" (
+                  { source, target }:
+                  ''
+                    diff "${./.}/${source}" "${./.}/${target}" || {
+                      echo "File out of sync: ${target}"
+                      echo "Run: nix run .#sync-template-files"
+                      exit 1
+                    }
+                  ''
+                ) (syncPairsFor dir)
               ) templateDirs}
               # シンボリックリンクの検証
               ${pkgs.lib.concatMapStringsSep "\n" (

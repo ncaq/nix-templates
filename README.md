@@ -86,7 +86,7 @@ nix flake init -t 'github:ncaq/nix-templates#typescript'
 ### テンプレートファイルの同期
 
 `templates/`以下の各テンプレートには、
-ルートリポジトリと共通のファイル(`.editorconfig`, `.github/workflows/kyosei.yml`など)が含まれています。
+ルートリポジトリと共通のファイル(`.editorconfig`, `renovate.json`など)が含まれています。
 これらはルートのファイルのコピーであり、
 `checks.template-sync`で差分がないことを検証しています。
 
@@ -98,3 +98,7 @@ nix run '.#sync-template-files'
 ```
 
 テンプレート固有のファイル(`flake.nix`, `README.md`など)は同期対象外です。
+
+`.github/workflows/kyosei.yml`は`update-deps`ワークフローを呼び出すかどうかで内容が異なります。
+呼び出すfsharpテンプレートにはルートのファイルを、
+それ以外のテンプレートには`templates/basic`のファイルを同期します。
